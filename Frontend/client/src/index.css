@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --surface: #ffffff;
+  --surface-subtle: #f5f5f5;
+  --foreground: #171717;
+  --muted: #525252;
+  --border: #d4d4d4;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --accent: #0d9488;
+  --success: #15803d;
+  --warning: #92400e;
+  --danger: #b91c1c;
+  --focus: #1d4ed8;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.08);
+  --shadow-md: 0 4px 12px rgb(0 0 0 / 0.12);
+  --shadow-lg: 0 12px 30px rgb(0 0 0 / 0.16);
+  --motion-fast: 120ms;
+  --motion-base: 180ms;
+  --motion-slow: 280ms;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: Inter, 'Noto Sans Telugu', 'Noto Sans Devanagari', system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+.dark {
+  --background: #171717;
+  --surface: #262626;
+  --surface-subtle: #404040;
+  --foreground: #fafafa;
+  --muted: #d4d4d4;
+  --border: #525252;
+  --primary: #60a5fa;
+  --primary-hover: #93c5fd;
+  --accent: #2dd4bf;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --focus: #93c5fd;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, input, textarea, select { font: inherit; }
+button, [role='button'], a { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+@layer components {
+  .surface { @apply border border-neutral-200 bg-white text-neutral-900; }
+  .dark .surface { @apply border-neutral-700 bg-neutral-800 text-neutral-50; }
+  .control {
+    @apply min-h-11 w-full rounded-md border border-neutral-300 bg-white px-3 text-neutral-900
+      placeholder:text-neutral-500 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .dark .control { @apply border-neutral-600 bg-neutral-800 text-neutral-50 placeholder:text-neutral-400; }
+  .control-error { @apply border-red-700 ring-1 ring-red-700; }
+  .section-heading { @apply mb-4 border-b border-neutral-200 pb-3 text-xl font-semibold text-neutral-900; }
+  .dark .section-heading { @apply border-neutral-700 text-neutral-50; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

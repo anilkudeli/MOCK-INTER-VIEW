@@ -1,0 +1,21 @@
+{
+  "nav": {
+    "brand": "Employment Platform",
+    "home": "Home",
+    "about": "About",
+    "jobs": "Browse jobs",
+    "companies": "Companies",
+    "training": "Training programs",
+    "skills": "Skills development",
+    "guidance": "Career guidance",
+    "contact": "Contact",
+    "designSystem": "Design system",
+    "menu": "Main navigation",
+    "footer": "Employment and Job Opportunity Management Platform",
+    "legal": "Legal",
+    "privacy": "Privacy policy",
+    "terms": "Terms and conditions",
+    "language": "Language",
+    "breadcrumb": "Page navigation"
+  }
+}

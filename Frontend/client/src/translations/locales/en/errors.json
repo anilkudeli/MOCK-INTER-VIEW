@@ -1,0 +1,10 @@
+{
+  "genericTitle": "Error",
+  "genericMessage": "This section will show live information when its backend endpoint is available.",
+  "notFoundTitle": "Page not found",
+  "notFoundMessage": "The page you requested does not exist.",
+  "offlineActionFailed": "The offline change could not be updated. Retry or check local storage.",
+  "storageUnavailable": "This browser could not open local offline storage. Check browser storage settings and try again.",
+  "saveFailed": "The profile draft could not be saved to offline storage.",
+  "networkRequired": "This action requires an internet connection. Reconnect to continue."
+}

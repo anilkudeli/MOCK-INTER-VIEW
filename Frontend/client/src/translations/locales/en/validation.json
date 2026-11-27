@@ -1,0 +1,22 @@
+{
+  "required": "This field is required.",
+  "invalidEmail": "Enter a valid email address.",
+  "passwordRequired": "Enter your password.",
+  "passwordMin": "Use at least 8 characters.",
+  "nameRequired": "Enter your name.",
+  "confirmPasswordRequired": "Confirm your password.",
+  "passwordMismatch": "Passwords do not match.",
+  "roleRequired": "Choose an account type.",
+  "messageMin": "Message must contain at least 10 characters",
+  "dateOrder": "The end date must be the same as or later than the start date.",
+  "dateRangeOrder": "The end date must be the same as or later than the start date.",
+  "valueTooLong": "Enter no more than {{max}} characters.",
+  "filterTooLong": "Enter no more than {{max, number}} characters.",
+  "searchTooLong": "Search must be 120 characters or fewer.",
+  "invalidResumeType": "Choose a PDF, DOC, or DOCX file.",
+  "invalidUrl": "Enter a valid URL beginning with http:// or https://.",
+  "invalidLogoType": "Choose a PNG, JPG, JPEG, or WEBP image.",
+  "invalidSeats": "Enter a whole number of seats.",
+  "invalidProgress": "Enter a value from 0 to 100.",
+  "verificationReasonRequired": "Enter a reason before rejecting this employer."
+}

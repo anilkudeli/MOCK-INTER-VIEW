@@ -1,0 +1,22 @@
+{
+  "required": "यह फ़ील्ड आवश्यक है।",
+  "invalidEmail": "मान्य ईमेल पता दर्ज करें।",
+  "passwordRequired": "अपना पासवर्ड दर्ज करें।",
+  "passwordMin": "कम से कम 8 अक्षर इस्तेमाल करें।",
+  "nameRequired": "अपना नाम दर्ज करें।",
+  "confirmPasswordRequired": "अपने पासवर्ड की पुष्टि करें।",
+  "passwordMismatch": "पासवर्ड मेल नहीं खाते।",
+  "roleRequired": "खाता प्रकार चुनें।",
+  "messageMin": "संदेश कम से कम 10 अक्षरों का होना चाहिए",
+  "dateOrder": "समाप्ति तिथि प्रारंभ तिथि के बराबर या उसके बाद होनी चाहिए।",
+  "dateRangeOrder": "समाप्ति तिथि प्रारंभ तिथि के बराबर या उसके बाद होनी चाहिए।",
+  "valueTooLong": "{{max}} या उससे कम अक्षर दर्ज करें।",
+  "filterTooLong": "{{max}} या उससे कम अक्षर दर्ज करें।",
+  "searchTooLong": "खोज 120 अक्षरों या उससे कम की होनी चाहिए।",
+  "invalidResumeType": "PDF, DOC या DOCX फ़ाइल चुनें।",
+  "invalidUrl": "http:// या https:// से शुरू होने वाला मान्य URL दर्ज करें।",
+  "invalidLogoType": "PNG, JPG, JPEG या WEBP छवि चुनें।",
+  "invalidSeats": "सीटों की पूर्ण संख्या दर्ज करें।",
+  "invalidProgress": "0 से 100 के बीच मान दर्ज करें।",
+  "verificationReasonRequired": "इस नियोक्ता को अस्वीकृत करने से पहले कारण दर्ज करें।"
+}

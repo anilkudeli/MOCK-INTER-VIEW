@@ -1,0 +1,199 @@
+{
+  "dashboard": {
+    "roles": {
+      "super_admin": "Super Admin",
+      "admin": "Admin",
+      "employer": "Employer",
+      "job_seeker": "Job Seeker",
+      "training_institute": "Training Institute",
+      "skill_development_coordinator": "Skill Development Coordinator"
+    },
+    "nav": {
+      "overview": "Overview",
+      "users": "Users",
+      "roles": "Roles and permissions",
+      "audit": "Audit log",
+      "settings": "Platform settings",
+      "employers": "Employer reviews",
+      "jobs": "Job listings",
+      "reports": "Reports",
+      "myJobs": "My jobs",
+      "applicants": "Applicants",
+      "company": "Company profile",
+      "findJobs": "Find jobs",
+      "applications": "Applications",
+      "savedJobs": "Saved jobs",
+      "training": "Training",
+      "profile": "Profile",
+      "programs": "Programs",
+      "learners": "Learners",
+      "instructors": "Instructors",
+      "skillPrograms": "Skills programs",
+      "participants": "Participants",
+      "outcomes": "Outcomes",
+      "regions": "Regions"
+    },
+    "navigation": "Role navigation",
+    "mobileNavigation": "Mobile role navigation",
+    "openNavigation": "Open role navigation",
+    "closeNavigation": "Close role navigation",
+    "search": "Search this dashboard",
+    "online": "Online",
+    "offline": "Offline",
+    "notifications": "Notifications",
+    "notificationsDependency": "Notifications will appear when the notifications API is connected.",
+    "offlineBanner": "You are offline. Some live features may be unavailable.",
+    "unsavedChanges": "You have unsaved changes. Leave this page and discard them?",
+    "profile": "Profile",
+    "overview": "Overview",
+    "overviewIntro": "Role overview",
+    "metricsUnavailableTitle": "Overview data is not connected",
+    "modulePlaceholder": "This module is a placeholder for a later implementation phase.",
+    "dependencies": {
+      "super_admin": "Super Admin overview requires the platform administration summary API.",
+      "admin": "Admin overview requires the administration summary API.",
+      "employer": "Employer overview requires the employer dashboard summary API.",
+      "job_seeker": "Job Seeker overview requires the candidate dashboard summary API.",
+      "training_institute": "Training Institute overview requires the training dashboard summary API.",
+      "skill_development_coordinator": "Coordinator overview requires the skills development dashboard summary API."
+    }
+  },
+  "admin": {
+    "nav": {
+      "training": "Training management",
+      "reports": "Reports and analytics",
+      "feedback": "Feedback",
+      "systemSettings": "System settings",
+      "manageAdmins": "Manage admins",
+      "rolePermissions": "Role permissions",
+      "auditLog": "Audit log"
+    },
+    "overviewUnavailableTitle": "Administration statistics are unavailable",
+    "overviewUnavailable": "The admin overview and trend charts require the administration statistics API. No placeholder totals or trends are shown.",
+    "trendsTitle": "Platform trends",
+    "trendsUnavailable": "User, vacancy, application, and training trends require dated data from the statistics API.",
+    "metrics": {
+      "title": "Platform statistics",
+      "totalUsers": "Total users",
+      "jobSeekers": "Job seekers",
+      "employers": "Employers",
+      "vacancies": "Vacancies",
+      "applications": "Applications",
+      "trainingPrograms": "Training programs",
+      "trainingParticipants": "Training participants"
+    },
+    "valueUnavailable": "Unavailable",
+    "loading": "Loading administration records",
+    "emptyTitle": "No records found",
+    "apiUnavailableTitle": "Backend integration required",
+    "resources": {
+      "users": "User management requires the user search and administration endpoints.",
+      "admins": "Admin management requires the super-admin user administration endpoints.",
+      "employers": "The employer verification queue requires employer verification and decision endpoints.",
+      "jobs": "Job moderation requires the platform job moderation endpoints.",
+      "training": "Training management requires the training administration endpoints.",
+      "reports": "Reports require dated platform analytics data.",
+      "feedback": "Feedback management requires the feedback administration endpoints.",
+      "roles": "Role permission management requires the role and permission policy endpoints.",
+      "audit": "Audit records require the super-admin audit-log endpoint.",
+      "settings": "System settings require the platform configuration endpoints.",
+      "profile": "Admin profile data requires the authenticated account profile endpoint."
+    },
+    "tableCaptions": {
+      "users": "Users",
+      "admins": "Administrators",
+      "employers": "Employer verification queue",
+      "jobs": "Jobs for moderation",
+      "training": "Training programs",
+      "feedback": "User feedback",
+      "roles": "Role permissions",
+      "audit": "Audit log"
+    },
+    "filters": {
+      "title": "Search and filters",
+      "search": "Search",
+      "searchPlaceholder": "Search by name or email",
+      "role": "Role",
+      "anyRole": "Any role",
+      "status": "Status",
+      "anyStatus": "Any status",
+      "apply": "Apply filters"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive",
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "suspended": "Suspended",
+      "resolved": "Resolved"
+    },
+    "userFields": {
+      "name": "Name",
+      "email": "Email"
+    },
+    "employerFields": {
+      "name": "Employer",
+      "submittedAt": "Submitted date"
+    },
+    "jobFields": {
+      "title": "Job title",
+      "employer": "Employer"
+    },
+    "trainingFields": {
+      "title": "Program",
+      "institute": "Training institute"
+    },
+    "feedbackFields": {
+      "subject": "Feedback",
+      "submittedAt": "Submitted date"
+    },
+    "actions": {
+      "title": "Actions",
+      "activate": "Activate",
+      "deactivate": "Deactivate",
+      "changeRole": "Change role",
+      "newRole": "New role",
+      "selectRole": "Select a role",
+      "approve": "Approve",
+      "reject": "Reject",
+      "remove": "Remove",
+      "edit": "Edit",
+      "suspend": "Suspend",
+      "resolve": "Mark resolved"
+    },
+    "protectedAdmin": "Only Super Admin can manage administrator accounts.",
+    "roleRequired": "Choose a role before confirming.",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "closeDialog": "Close dialog",
+    "confirmTitle": "Confirm {{action}}",
+    "confirmDescription": "Are you sure you want to {{action}} {{subject}}? The change will not be applied until the backend is connected.",
+    "actionUnavailableTitle": "Action unavailable",
+    "mutationUnavailable": "{{action}} was not applied because the required backend endpoint is unavailable.",
+    "verification": {
+      "approve": "Approve employer",
+      "reject": "Reject employer",
+      "reason": "Reason for rejection",
+      "reasonRequired": "Enter a reason before rejecting this employer."
+    },
+    "valueTooLong": "Enter no more than {{max}} characters.",
+    "dateOrder": "The end date must be the same as or later than the start date.",
+    "dateRange": {
+      "title": "Report date range",
+      "from": "From",
+      "to": "To",
+      "apply": "Apply date range"
+    },
+    "reports": {
+      "title": "Reports and analytics are unavailable",
+      "unavailable": "Reports require the platform analytics endpoint and a defined report data contract.",
+      "date": "Date"
+    },
+    "exportCsv": "Export CSV",
+    "exportUnavailable": "CSV export requires report rows from the analytics endpoint. No empty or sample file was generated.",
+    "exportReady": "The CSV report was downloaded.",
+    "superAdminOnlyTitle": "Super Admin access required",
+    "superAdminOnlyDescription": "Admin accounts, audit logs, and role permissions are restricted to Super Admin routes."
+  }
+}
