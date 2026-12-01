@@ -1,35 +1,15 @@
-# Employment Platform
+# MockMate AI and Employment Platform
 
-## Table of contents
+This repository contains two application areas:
 
-- [Purpose](#purpose)
-- [How it works](#how-it-works)
-- [Current implementation](#current-implementation)
-- [Quick start](#quick-start)
-- [Code example](#code-example)
-- [Architecture](#architecture)
-- [Documentation](#documentation)
-- [Common errors and fixes](#common-errors-and-fixes)
-- [Documentation checklist](#documentation-checklist)
+- `Frontend/client` is a React employment, job-search, training, and career-development application. It has offline browser storage, but authentication and live data are not connected to an API in this checkout.
+- `Backend` is an Express/Mongoose API for MockMate AI interview practice, with online/cloud and offline/local operating modes.
 
-## Purpose
+The frontend and backend are documented and started separately; do not assume the frontend is integrated with the MockMate API.
 
-This repository contains a React employment, job-search, training, and career-development frontend. The implemented client is under `Frontend/client`. The root `Backend/` directory currently contains only `CLAUDE.md`; no backend server or API route implementation is present.
+## Frontend
 
-## How it works
-
-Vite serves/builds the React single-page app. `src/App.jsx` registers public/auth routes and generates guarded dashboard routes from role configuration. The client stores selected offline records in IndexedDB; real remote data and auth are not connected in this checkout.
-
-## Current implementation
-
-- React 19, Vite 8, React Router, Tailwind CSS, and `react-i18next`.
-- Six role configurations in `Frontend/client/src/routes/roleConfig.js`.
-- IndexedDB offline stores and a retry/conflict queue in `Frontend/client/src/offline/`.
-- PWA and service-worker caching rules in `Frontend/client/vite.config.js`.
-- Vitest/Testing Library/MSW and Playwright/axe test scaffolding under `Frontend/client/tests/`.
-- Several data-backed screens explicitly report unavailable integration. Auth actions in `AuthContext` currently reject with an integration-unavailable message.
-
-## Quick start
+### Quick start
 
 ```powershell
 cd Frontend/client
@@ -37,7 +17,7 @@ npm ci
 npm run dev
 ```
 
-Other project commands:
+Other frontend commands:
 
 ```powershell
 npm run build
@@ -48,75 +28,80 @@ npm run test:coverage
 npm run test:e2e
 ```
 
-## Code example
+The frontend uses Vite, React Router, Tailwind CSS, and `react-i18next`. Its offline records are stored in IndexedDB. Some screens report unavailable integration, and authentication actions currently reject with an integration-unavailable message.
 
-The client package defines its development command as `"dev": "vite"` in `Frontend/client/package.json`:
+## Backend
+
+### Requirements
+
+- Node.js 24.x and npm
+- MongoDB for the selected mode
+- Optional Ollama for local AI
+- Optional SMTP and compatible local/cloud STT/TTS services
+
+### Online/cloud quick start
+
+1. Copy `Backend/.env.example` to `Backend/.env`.
+2. Set `NODE_ENV=production`, `APP_MODE=online`, `CLOUD_MONGODB_URI`, `JWT_SECRET`, and `JWT_REFRESH_SECRET`. Use unique randomly generated secrets; never commit `.env`.
+3. Configure `CLOUD_AI_BASE_URL`, `CLOUD_AI_API_KEY`, and `CLOUD_AI_MODEL` if online AI is required. Configure SMTP for verification/reset emails.
+4. Install and start:
+
+   ```powershell
+   cd Backend
+   npm ci
+   npm start
+   ```
+
+5. Check `GET http://localhost:5000/api/v1/health` and `GET http://localhost:5000/api/v1/health/ready`.
+
+For managed-cloud deployment, see [Deployment Guide](docs/DEPLOYMENT_GUIDE.md). Provide a separate cloud MongoDB database; do not point cloud and local URIs at the same database.
+
+### Offline/local quick start
+
+1. Install and start local MongoDB. Configure `APP_MODE=offline` and `LOCAL_MONGODB_URI=mongodb://127.0.0.1:27017/mockmate_local`.
+2. Set unique `LOCAL_JWT_SECRET` and `LOCAL_JWT_REFRESH_SECRET` values. Offline users and data remain on this device until a supported sync flow is available.
+3. Optional Ollama: install Ollama, run `ollama pull qwen2.5:7b`, and set `LOCAL_AI_BASE_URL=http://127.0.0.1:11434` plus `LOCAL_AI_MODEL=qwen2.5:7b`.
+4. Optional offline speech: configure `LOCAL_STT_BASE_URL` and/or `LOCAL_TTS_BASE_URL` to compatible services described in the [Installation Guide](docs/INSTALLATION_GUIDE.md). Speech service/model installation is not bundled.
+5. Start with `cd Backend; npm ci; npm start` and check the health endpoints above.
+
+Backend verification commands:
 
 ```powershell
-cd Frontend/client
-npm run dev
+cd Backend
+npm test
+npm run test:coverage
+npm run lint
+npm run verify:api-contract
+npm run test:e2e:sync
 ```
 
-Use `npm run test:e2e` only with the dedicated test environment documented in [ENVIRONMENT_SETUP.md](ENVIRONMENT_SETUP.md) and [TESTING_GUIDE.md](TESTING_GUIDE.md).
-
-## Architecture
-
-```mermaid
-flowchart TD
-  Browser[Browser: React app and React Router]
-  Pages[Public, auth, and role dashboard pages]
-  Shared[Shared components and i18n]
-  Offline[Dexie stores and sync queue]
-  SW[PWA service worker]
-  API[Backend API: not implemented in this checkout]
-  Browser --> Pages
-  Pages --> Shared
-  Pages --> Offline
-  Browser --> SW
-  Pages -. integration required .-> API
-  Offline -. handlers not registered .-> API
-```
+See the [Testing Guide](docs/TESTING_GUIDE.md) and [offline/online architecture](docs/OFFLINE_ONLINE_ARCHITECTURE.md) before treating synchronization as production-ready. The master prompt is not present in this checkout, so its exact Sections 1–13 and referenced scenario lists cannot be claimed as verified.
 
 ## Documentation
 
-| File | Covers |
-| --- | --- |
-| [FRONTEND_ARCHITECTURE.md](FRONTEND_ARCHITECTURE.md) | Source layout, runtime layers, and current boundaries |
-| [COMPONENT_DOCUMENTATION.md](COMPONENT_DOCUMENTATION.md) | Shared component props, variants, and examples |
-| [ROUTING_DOCUMENTATION.md](ROUTING_DOCUMENTATION.md) | Public routes, role route generation, and guards |
-| [API_INTEGRATION.md](API_INTEGRATION.md) | Implemented endpoint map (currently empty) and backend dependencies |
-| [AUTHENTICATION_FLOW.md](AUTHENTICATION_FLOW.md) | Forms, context methods, route protection, and current auth limitation |
-| [OFFLINE_ONLINE_GUIDE.md](OFFLINE_ONLINE_GUIDE.md) | PWA cache, IndexedDB, drafts, queue, and sync behavior |
-| [UI_DESIGN_SYSTEM.md](UI_DESIGN_SYSTEM.md) | Tailwind tokens, shared styles, and accessibility patterns |
-| [ENVIRONMENT_SETUP.md](ENVIRONMENT_SETUP.md) | Runtime variables and local setup |
-| [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md) | Build, hosting, service worker, and deployment checks |
-| [TESTING_GUIDE.md](TESTING_GUIDE.md) | Unit, integration, E2E tests, report, and known gaps |
+### Frontend
 
-## Common errors and fixes
+| Document | Covers |
+| --- | --- |
+| [Frontend architecture](FRONTEND_ARCHITECTURE.md) | Source layout, runtime layers, and current boundaries |
+| [Component documentation](COMPONENT_DOCUMENTATION.md) | Shared component props, variants, and examples |
+| [Routing documentation](ROUTING_DOCUMENTATION.md) | Public routes, role route generation, and guards |
+| [API integration](API_INTEGRATION.md) | Frontend endpoint map and backend integration dependencies |
+| [Authentication flow](AUTHENTICATION_FLOW.md) | Forms, context methods, route protection, and current auth limitation |
+| [Offline/online guide](OFFLINE_ONLINE_GUIDE.md) | PWA cache, IndexedDB, drafts, queue, and sync behavior |
+| [UI design system](UI_DESIGN_SYSTEM.md) | Tailwind tokens, shared styles, and accessibility patterns |
+| [Environment setup](ENVIRONMENT_SETUP.md) | Frontend runtime variables and local setup |
+
+### Backend
+
+Architecture, database schema, API/Swagger, authentication, AI, deployment, offline/online operation, synchronization, security, testing, installation, and troubleshooting documentation are in [`docs/`](docs/).
+
+## Common frontend issues
 
 | Symptom | Cause and fix |
 | --- | --- |
-| `npm` cannot find `package.json` | Run commands from `Frontend/client`, not the repository root. |
+| `npm` cannot find `package.json` | Run frontend commands from `Frontend/client`. |
 | Deep link returns a host 404 | Configure static hosting to serve `index.html` for frontend routes; keep `/api` paths routed to the API. |
-| Auth or live data shows “unavailable” | This checkout has no connected backend implementation. Configure and implement the real API contract; do not substitute sample data. |
-| Offline queue reports handler unavailable | `syncQueue.js` has no registered production network handlers yet. Register a handler only after its backend contract exists. |
-| E2E tests are skipped | Set `E2E_BACKEND_ENV=test` and `E2E_BACKEND_URL` for a dedicated test environment. See the testing guide. |
-
-## Documentation checklist
-
-- [x] README.md
-- [x] FRONTEND_ARCHITECTURE.md
-- [x] COMPONENT_DOCUMENTATION.md
-- [x] ROUTING_DOCUMENTATION.md
-- [x] API_INTEGRATION.md
-- [x] AUTHENTICATION_FLOW.md
-- [x] OFFLINE_ONLINE_GUIDE.md
-- [x] UI_DESIGN_SYSTEM.md
-- [x] ENVIRONMENT_SETUP.md
-- [x] DEPLOYMENT_GUIDE.md
-- [x] TESTING_GUIDE.md
-- [x] All requested files include a table of contents, code-grounded paths/examples, and common troubleshooting notes.
-- [x] Mermaid architecture, authentication, and offline sync diagrams included.
-- [x] Endpoint map and Backend dependencies list included; absence of implemented endpoints is stated.
-- [x] Shared component props and variants documented from source signatures.
-- [x] Every document is intended to stay below 400 lines.
+| Auth or live data shows “unavailable” | The frontend is not connected to the backend in this checkout. Implement and configure the API integration; do not substitute sample data. |
+| Offline queue reports handler unavailable | No production network handlers are registered yet. Register one only after its backend contract exists. |
+| E2E tests are skipped | Configure the dedicated test environment described in the frontend testing documentation. |

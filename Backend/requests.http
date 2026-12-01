@@ -1,0 +1,31 @@
+@baseUrl = http://localhost:5000/api/v1
+@accessToken = replace-with-access-token
+
+### Liveness (real response shape exercised by foundation tests)
+GET {{baseUrl}}/health
+
+### Runtime operating mode
+GET {{baseUrl}}/system/mode
+
+### Login (keep tokens local; do not commit them)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "replace-with-local-password"
+}
+
+### Authenticated sync status
+GET {{baseUrl}}/sync/status
+Authorization: Bearer {{accessToken}}
+
+### Register sync device
+POST {{baseUrl}}/sync/devices
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "deviceId": "replace-with-a-stable-device-id",
+  "name": "Development device"
+}

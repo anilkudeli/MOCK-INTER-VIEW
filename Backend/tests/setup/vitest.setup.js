@@ -1,0 +1,14 @@
+process.env.NODE_ENV = 'test';
+process.env.APP_MODE = 'offline';
+process.env.RATE_LIMIT_WINDOW_MS = '1000';
+process.env.RATE_LIMIT_MAX_REQUESTS = '100';
+process.env.MAX_UPLOAD_SIZE_BYTES = '1000000';
+process.env.CORS_ORIGINS = 'http://localhost:3000';
+process.env.LOG_LEVEL = 'info';
+process.env.JWT_SECRET = 'test-access-secret-at-least-32-characters-long';
+process.env.JWT_REFRESH_SECRET = 'test-refresh-secret-at-least-32-characters-long';
+process.env.LOCAL_JWT_SECRET = 'test-local-secret-at-least-32-characters-long';
+process.env.LOCAL_JWT_REFRESH_SECRET = 'test-local-refresh-secret-at-least-32-characters-long';
+process.env.JWT_ISSUER = 'mockmate-test';
+process.env.JWT_AUDIENCE = 'mockmate-test-api';
+process.env.BCRYPT_COST = '4';
